@@ -60,6 +60,10 @@ export interface Project {
   description: string;
   screenshotUrl?: string;
   liveUrl?: string;
+  techStack?: string[];
+  results?: { value: string; label: string }[];
+  role?: string;
+  deployment?: string;
   status: 'Draft' | 'Published';
   lastModified: string;
   featured?: boolean;

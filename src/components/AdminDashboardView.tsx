@@ -862,6 +862,64 @@ export default function AdminDashboardView({ initialSection = 'dashboard' }: Adm
                         />
                       </div>
                     </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                      <div className="flex flex-col gap-2">
+                        <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400">Tech Stack (comma-separated)</label>
+                        <Input
+                          type="text"
+                          value={(editingProject.techStack || []).join(', ')}
+                          onChange={e => setEditingProject({
+                            ...editingProject,
+                            techStack: e.target.value.split(',').map(s => s.trim()).filter(Boolean)
+                          })}
+                          placeholder="Next.js, Flutter, PostgreSQL"
+                          className="rounded-xl text-xs font-mono"
+                        />
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400">Role</label>
+                        <Input
+                          type="text"
+                          value={editingProject.role || ''}
+                          onChange={e => setEditingProject({ ...editingProject, role: e.target.value })}
+                          placeholder="e.g. Fullstack Lead"
+                          className="rounded-xl text-xs font-mono"
+                        />
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400">Deployment</label>
+                        <Input
+                          type="text"
+                          value={editingProject.deployment || ''}
+                          onChange={e => setEditingProject({ ...editingProject, deployment: e.target.value })}
+                          placeholder="e.g. Edge / Cloud, Vercel"
+                          className="rounded-xl text-xs font-mono"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400">Verified Outcomes (one per line: Value | Label)</label>
+                      <Textarea
+                        rows={3}
+                        value={(editingProject.results || []).map(r => `${r.value} | ${r.label}`).join('\n')}
+                        onChange={e => {
+                          const parsed = e.target.value
+                            .split('\n')
+                            .map(line => {
+                              const [value, ...rest] = line.split('|');
+                              const label = rest.join('|');
+                              if (!value?.trim() && !label?.trim()) return null;
+                              return { value: (value || '').trim(), label: (label || '').trim() };
+                            })
+                            .filter((x): x is { value: string; label: string } => x !== null);
+                          setEditingProject({ ...editingProject, results: parsed });
+                        }}
+                        placeholder={'99.9% | Production Uptime\n14x | Sync Speedup'}
+                        className="rounded-xl p-3 text-xs bg-white leading-relaxed font-mono"
+                      />
+                    </div>
                     <CloudinaryUploader 
                       currentUrl={editingProject.screenshotUrl}
                       onUploadSuccess={(url) => setEditingProject({ ...editingProject, screenshotUrl: url })}

@@ -66,12 +66,8 @@ export default function ProjectDetailView({ slug }: ProjectDetailViewProps) {
   // Linked case study & screenshot enrichment
   const caseStudy = CASE_STUDIES.find((c) => c.id === slug);
   const screenshot = project.screenshotUrl || caseStudy?.screenshots?.[0]?.imageUrl || caseStudy?.image;
-  const techStack = caseStudy?.tech || ['Next.js', 'React', 'TypeScript', 'TailwindCSS'];
-  const results = caseStudy?.results || [
-    { value: '100%', label: 'Type Safe Architecture' },
-    { value: '99.9%', label: 'Production Uptime' },
-    { value: '<0.4s', label: 'Average Interaction LCP' },
-  ];
+  const techStack = project.techStack?.length ? project.techStack : caseStudy?.tech || [];
+  const results = project.results?.length ? project.results : caseStudy?.results || [];
 
   // Next project peek finder
   const publishedProjects = projects.filter((p) => p.status === 'Published');
@@ -171,30 +167,32 @@ export default function ProjectDetailView({ slug }: ProjectDetailViewProps) {
         </motion.div>
 
         {/* Live Metrics Grid HUD */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-14">
-          {results.map((res, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 * idx, duration: 0.4 }}
-              className="p-6 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:border-neutral-950/40 transition-colors"
-            >
-              <div className="flex items-center gap-2 mb-2 text-neutral-400">
-                <Sparkles className="w-3.5 h-3.5 text-neutral-950" />
-                <span className="font-mono text-[9px] uppercase tracking-widest font-bold">
-                  VERIFIED OUTCOME
-                </span>
-              </div>
-              <div className="font-[family-name:var(--font-inter-tight)] text-2xl sm:text-3xl font-black text-neutral-950 tracking-tight">
-                {res.value}
-              </div>
-              <div className="font-mono text-[11px] text-neutral-500 uppercase tracking-wider mt-1">
-                {res.label}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        {results.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-14">
+            {results.map((res, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 * idx, duration: 0.4 }}
+                className="p-6 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:border-neutral-950/40 transition-colors"
+              >
+                <div className="flex items-center gap-2 mb-2 text-neutral-400">
+                  <Sparkles className="w-3.5 h-3.5 text-neutral-950" />
+                  <span className="font-mono text-[9px] uppercase tracking-widest font-bold">
+                    VERIFIED OUTCOME
+                  </span>
+                </div>
+                <div className="font-[family-name:var(--font-inter-tight)] text-2xl sm:text-3xl font-black text-neutral-950 tracking-tight">
+                  {res.value}
+                </div>
+                <div className="font-mono text-[11px] text-neutral-500 uppercase tracking-wider mt-1">
+                  {res.label}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        )}
 
         {/* Content Layout: Main Prose + Sticky Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 border-t border-neutral-200 pt-12 mb-16">
@@ -240,24 +238,26 @@ export default function ProjectDetailView({ slug }: ProjectDetailViewProps) {
           {/* Sticky Meta & Tech Stack Sidebar */}
           <div className="lg:col-span-4 space-y-6 lg:border-l lg:border-neutral-200 lg:pl-10">
             {/* Tech Stack Box */}
-            <div className="p-6 rounded-2xl bg-neutral-50/80 border border-neutral-200">
-              <div className="flex items-center gap-2 mb-4 text-neutral-950">
-                <Code2 className="w-4 h-4" />
-                <span className="font-mono text-xs font-bold uppercase tracking-wider">
-                  TECHNOLOGY STACK
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {techStack.map((tech, idx) => (
-                  <span
-                    key={idx}
-                    className="px-3 py-1.5 rounded-full bg-white border border-neutral-200 text-[10px] font-mono font-semibold text-neutral-800 uppercase shadow-2xs"
-                  >
-                    {tech}
+            {techStack.length > 0 && (
+              <div className="p-6 rounded-2xl bg-neutral-50/80 border border-neutral-200">
+                <div className="flex items-center gap-2 mb-4 text-neutral-950">
+                  <Code2 className="w-4 h-4" />
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider">
+                    TECHNOLOGY STACK
                   </span>
-                ))}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {techStack.map((tech, idx) => (
+                    <span
+                      key={idx}
+                      className="px-3 py-1.5 rounded-full bg-white border border-neutral-200 text-[10px] font-mono font-semibold text-neutral-800 uppercase shadow-2xs"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Verification Status */}
             <div className="p-6 rounded-2xl bg-white border border-neutral-200 space-y-3">
@@ -269,21 +269,25 @@ export default function ProjectDetailView({ slug }: ProjectDetailViewProps) {
                   <span className="text-neutral-500 font-light">Status</span>
                   <span className="font-mono font-bold text-neutral-950 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    COMPLETED
+                    {project.status === 'Published' ? 'COMPLETED' : 'IN PROGRESS'}
                   </span>
                 </div>
-                <div className="flex items-center justify-between pb-2 border-b border-neutral-100">
-                  <span className="text-neutral-500 font-light">Role</span>
-                  <span className="font-mono font-semibold text-neutral-950">
-                    FULLSTACK LEAD
-                  </span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-neutral-500 font-light">Deployment</span>
-                  <span className="font-mono font-semibold text-neutral-950">
-                    EDGE / CLOUD
-                  </span>
-                </div>
+                {project.role && (
+                  <div className="flex items-center justify-between pb-2 border-b border-neutral-100">
+                    <span className="text-neutral-500 font-light">Role</span>
+                    <span className="font-mono font-semibold text-neutral-950 uppercase">
+                      {project.role}
+                    </span>
+                  </div>
+                )}
+                {project.deployment && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-neutral-500 font-light">Deployment</span>
+                    <span className="font-mono font-semibold text-neutral-950 uppercase">
+                      {project.deployment}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
           </div>
