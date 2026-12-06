@@ -336,10 +336,15 @@ export default function AdminDashboardView({ initialSection = 'dashboard' }: Adm
     if (!editingProject) return;
     setIsSaving(true);
     try {
+      const cleanedDesc = (editingProject.description || '')
+        .replace(/<p>\s*(?:<br\s*\/?>)?\s*<\/p>/gi, '')
+        .replace(/<li>\s*<p>([\s\S]*?)<\/p>\s*<\/li>/gi, (_m, c) => `<li>${c}</li>`)
+        .trim();
       const payload: Project = {
         ...editingProject,
         id: editingProject.id.trim(),
         title: editingProject.title.trim(),
+        description: cleanedDesc,
       };
       const success = await saveItem('projects', payload);
       if (success) {

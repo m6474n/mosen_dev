@@ -208,7 +208,7 @@ export default function ProjectDetailView({ slug }: ProjectDetailViewProps) {
             </div>
 
             <div
-              className="prose prose-neutral max-w-none text-neutral-800 leading-relaxed text-sm font-light font-sans tracking-wide ql-editor"
+              className="prose prose-neutral max-w-none text-neutral-800 leading-normal text-sm font-light font-sans tracking-wide ql-editor [&_p]:mb-0 [&_p]:py-0 [&_p]:my-0 [&_p]:leading-normal"
               id="project-content"
               dangerouslySetInnerHTML={{ __html: project.description }}
             />
