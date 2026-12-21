@@ -33,15 +33,17 @@ export default function BlogPostView({ slug }: BlogPostViewProps) {
     restDelta: 0.001,
   });
 
-  const activePost = blogs.find((b) => b.slug === slug);
+  // Drafts must not be readable by URL or surface as the next article
+  const published = blogs.filter((b) => b.status === 'Published');
+  const activePost = published.find((b) => b.slug === slug);
 
   // Next article peek finder
-  const currentIndex = blogs.findIndex((b) => b.slug === slug);
+  const currentIndex = published.findIndex((b) => b.slug === slug);
   const nextPost =
-    currentIndex >= 0 && currentIndex < blogs.length - 1
-      ? blogs[currentIndex + 1]
-      : blogs[0] && blogs[0].slug !== slug
-      ? blogs[0]
+    currentIndex >= 0 && currentIndex < published.length - 1
+      ? published[currentIndex + 1]
+      : published[0] && published[0].slug !== slug
+      ? published[0]
       : null;
 
   const handleShare = async () => {

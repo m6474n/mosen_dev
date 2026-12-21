@@ -76,7 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         blogsSnap.docs.forEach(doc => {
           const data = doc.data();
           const slug = data.slug || doc.id;
-          if (slug && !dummyBlogSlugs.has(slug)) {
+          if (slug && !dummyBlogSlugs.has(slug) && data.status === 'Published') {
             dynamicMap.set(`${BASE_URL}/blog/${slug}`, {
               url: `${BASE_URL}/blog/${slug}`,
               lastModified: data.lastModified ? new Date(data.lastModified) : new Date(),

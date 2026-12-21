@@ -35,3 +35,8 @@ Thumbs.db
 .vscode/
 .idea/
 public/cv-magic-patterns.html
+
+# Firebase service account keys - never commit
+*server_key*.json
+*service-account*.json
+*firebase-adminsdk*.json
