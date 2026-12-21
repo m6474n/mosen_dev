@@ -173,7 +173,7 @@ export default function BlogPostView({ slug }: BlogPostViewProps) {
           className="rounded-3xl bg-white border border-neutral-200/90 p-6 sm:p-10 shadow-xs mb-10"
         >
           <div
-            className="prose prose-neutral max-w-none text-neutral-800 leading-normal text-sm sm:text-base font-light font-sans tracking-wide ql-editor [&_p]:mb-0 [&_p]:py-0 [&_p]:my-0 [&_p]:leading-normal"
+            className="prose prose-neutral max-w-none text-neutral-800 leading-normal text-sm sm:text-base font-light font-sans tracking-wide ql-editor !whitespace-normal [&_p]:mb-0 [&_p]:py-0 [&_p]:my-0 [&_p]:leading-normal"
             id="article-content"
             dangerouslySetInnerHTML={{ __html: activePost.contentHtml }}
           />
