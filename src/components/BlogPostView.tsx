@@ -106,7 +106,7 @@ export default function BlogPostView({ slug }: BlogPostViewProps) {
         style={{ scaleX }}
       />
 
-      <Container className="max-w-4xl pt-4 pb-16">
+      <Container className="max-w-4xl pt-10 sm:pt-12 pb-16">
         {/* Editorial Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
